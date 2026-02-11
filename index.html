@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Valentine? 💖</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: pink;
+        }
+        form {
+            margin-top: 50px;
+        }
+        input, textarea, select {
+            margin: 10px;
+            padding: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Will You Be My Valentine? 💕</h1>
+
+<form id="valentineForm">
+    <input type="text" name="name" placeholder="Your Name" required><br>
+
+    <select name="like">
+        <option>Yes 😍</option>
+        <option>Of Course ❤️</option>
+    </select><br>
+
+    <input type="number" name="rating" placeholder="Rate my cuteness (1-10)" required><br>
+
+    <select name="date">
+        <option>Yes 💖</option>
+        <option>Definitely Yes 💕</option>
+    </select><br>
+
+    <textarea name="message" placeholder="Why do you like me?"></textarea><br>
+
+    <button type="submit">Submit 💌</button>
+</form>
+
+<script>
+    (function(){
+        emailjs.init("YOUR_PUBLIC_KEY");
+    })();
+
+    document.getElementById("valentineForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this)
+            .then(function() {
+                alert("Response sent successfully 💖");
+            }, function(error) {
+                alert("Failed to send ❌");
+            });
+    });
+</script>
+
+</body>
+</html>
